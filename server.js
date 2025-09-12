@@ -21,18 +21,19 @@ const client = new MongoClient(uri, {
 let employeeCollection;
 let vendorCollection;
 let itemGroupCollection = null
-
+let item_masterCollection=null
 // Test connection
 async function connectDB() {
   try {
     await client.connect();
-        //employeeCollection = client.db("E-Inventory-Solution").collection("Employee");
-        //await client.connect();
-        const db = client.db("E-Inventory-Solution");
-          employeeCollection = db.collection("WS.Employee");
-          vendorCollection = db.collection("Vendor");
-          itemGroupCollection = db.collection("Item_Group");// as table  name
-          console.log("✅ Connected to MongoDB!");
+      //employeeCollection = client.db("E-Inventory-Solution").collection("Employee");
+      //await client.connect();
+     const db = client.db("E-Inventory-Solution");
+      employeeCollection = db.collection("WS.Employee");
+      vendorCollection = db.collection("Vendor");
+      item_masterCollection = db.collection("item_master");
+      itemGroupCollection = db.collection("Item_Group");// as table  name
+      console.log("✅ Connected to MongoDB!");
   } catch (err) {
     console.error("❌ MongoDB connection failed:", err);
     //console.error(err);
@@ -137,6 +138,42 @@ app.delete("/vendors/:id", async (req, res) => {
     const id = req.params.id;
     const result = await client.db("E-Inventory-Solution").collection("Vendor").deleteOne({ _id: new ObjectId(id) });
     res.json({ success: true, deletedCount: result.deletedCount });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+// ---------------- item_master CRUD ------------------
+
+// GET all item_master
+
+app.get("/item_master", async (req, res) => {
+  try {
+    const itemmaster = await item_masterCollection.find({}).toArray();
+    res.json(itemmaster);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+// POST new item_master
+app.post("/item_master", async (req, res) => {
+  try {
+   // const vendor = req.body;
+    //const result = await client.db("E-Inventory-Solution").collection("Vendor").insertOne(vendor);
+const result = await item_masterCollection.insertOne(req.body);
+    res.json({ success: true, insertedId: result.insertedId });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+// PUT update item_master
+app.put("/item_master/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const result = await item_masterCollection.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: req.body }
+    );
+    res.json({ success: true, modifiedCount: result.modifiedCount });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
