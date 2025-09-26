@@ -71,21 +71,21 @@ export default function Vendor() {
        <h2>{editingId ? "Edit Vendor" : "Add Vendor"}</h2>
       <form onSubmit={handleSubmit}>        
         <div >
-          <input name="v_code" placeholder="no-Code" value={form.v_code} onChange={handleChange} />
-          <input name="Vendor_ID" placeholder="ERP/GP Code" value={form.Vendor_ID} onChange={handleChange} />
-          <input name="Vendor_Name" placeholder="Vendor Name" value={form.Vendor_Name} onChange={handleChange} />
-          <input name="Company" placeholder="Company" value={form.Company} onChange={handleChange} />
-          <input name="e_mail" placeholder="Email" value={form.e_mail} onChange={handleChange} />
-          <input name="Fax" placeholder="Fax" value={form.Fax} onChange={handleChange} />
-          <input name="Mobile" placeholder="Mobile" value={form.Mobile} onChange={handleChange} />
-          <input name="telephone" placeholder="Telephone" value={form.telephone} onChange={handleChange} />
-          <input name="location" placeholder="location" value={form.location} onChange={handleChange} />
-          <input name="place" placeholder="place" value={form.place} onChange={handleChange} />
-          <input name="vat" placeholder="vat" value={form.vat} onChange={handleChange} />
-  
+          <div><input name="v_code" placeholder="no-Code" value={form.v_code} onChange={handleChange} /></div>
+          <div><input name="Vendor_ID" placeholder="ERP/GP Code" value={form.Vendor_ID} onChange={handleChange} /></div>
+          <div><input name="Vendor_Name" placeholder="👨‍💼Vendor Name" value={form.Vendor_Name} onChange={handleChange} /></div>
+          <div><input name="Company" placeholder="🏢Company" value={form.Company} onChange={handleChange} /></div>
+          <div><input name="e_mail" placeholder="✉️Email" value={form.e_mail} onChange={handleChange} /></div>
+          <div><input name="Fax" placeholder="📠Fax" value={form.Fax} onChange={handleChange} /></div>
+          <div><input name="Mobile" placeholder="📱 Mobile" value={form.Mobile} onChange={handleChange} /></div>
+          <div><input name="telephone" placeholder="☎️Telephone" value={form.telephone} onChange={handleChange} /></div>
+          <div><input name="location" placeholder="📍location" value={form.location} onChange={handleChange} /></div>
+          <div><input name="place" placeholder="🗽place" value={form.place} onChange={handleChange} /></div>
+          <div><input name="vat" placeholder="vat" value={form.vat} onChange={handleChange} /></div>  
         </div>
         
-         <button type="submit">{editingId ? "Update" : "Save"}</button>
+        
+         <button type="submit">{editingId ? " ✔️Update" : "➕Save"}</button>
          <button type="submit">Close</button>
       </form>
 
@@ -108,7 +108,7 @@ export default function Vendor() {
               <td>{v.e_mail}</td>
               <td>{v.Mobile}</td>
               <td>
-                <button onClick={() => handleEdit(v)}>Edit</button>
+                <button onClick={() => handleEdit(v)}>🖍Edit</button>
                 <button onClick={() => handleDelete(v._id)}>Delete</button>
               </td>
             </tr>

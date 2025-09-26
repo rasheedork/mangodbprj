@@ -20,12 +20,12 @@ function App() {
 
         {/* Navigation Buttons */}
           <div style={{ marginBottom: "2px" }}>
-            <button onClick={() => setActiveForm("App")}>Home</button>
-            <button onClick={() => setActiveForm("employee")}>Employee</button>
-            <button onClick={() => setActiveForm("vendor")}>Vendor</button>
-            <button onClick={() => setActiveForm("customer")}>Customer</button>
-            <button onClick={() => setActiveForm("ItemMaster")}>Item</button>
-            <button onClick={() => setActiveForm("itemgroup")}>Item Group</button>
+            <button onClick={() => setActiveForm("App")}>🏠Home</button>
+            <button onClick={() => setActiveForm("employee")}>👨‍💼Employee</button>
+            <button onClick={() => setActiveForm("vendor")}>🏣Vendor</button>
+            <button onClick={() => setActiveForm("customer")}>🎅🏼Customer</button>
+            <button onClick={() => setActiveForm("ItemMaster")}>🛒Item</button>
+            <button onClick={() => setActiveForm("itemgroup")}>🖇Item Group</button>
 
           </div>
         <div style={{ flex: 5 }}>
