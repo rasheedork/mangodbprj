@@ -1,13 +1,13 @@
-const express = require("express");
-const cors = require("cors");
-const bodyParser = require("body-parser");
-const { MongoClient, ServerApiVersion } = require("mongodb");
-
+import express from "express";
+import cors from "cors";
+import { json } from "body-parser";
+//import { MongoClient, ServerApiVersion } from "mongodb";
+import { MongoClient, ServerApiVersion, ObjectId } from "mongodb";
 const app = express();
 const port = 5000;
 
 app.use(cors());
-app.use(bodyParser.json());
+app.use(json());
 
 const uri = "mongodb+srv://rasheedork_db_user:WehE5lhAFGjq02BA@WS.rsw7csf.mongodb.net/?retryWrites=true&w=majority";
 const client = new MongoClient(uri, {
@@ -31,8 +31,11 @@ connectDB();
 // ----------------- API Routes -----------------
 
 // GET all employees
+    const employeeCollection = client.db("E-Inventory-Solution").collection("Employee");
+
 app.get("./employees", async (req, res) => {
   try {
+
     const employees = await employeeCollection.find({}).toArray();
     res.json(employees);
   } catch (err) {
