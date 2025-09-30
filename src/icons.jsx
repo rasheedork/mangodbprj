@@ -12,7 +12,7 @@
 </body>
 </html>
 
- const styles = StyleSheet.create({
+ const Styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -43,7 +43,7 @@
     color: "black",   //text entry color
   },
     input_W: {
-    width: deviceWidth/2 ,
+    /*width: DeviceWidth/2 ,*/
     height: 40,
     paddingHorizontal: 20,
     

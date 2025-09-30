@@ -7,10 +7,12 @@ import Vendor from "./vendor";
 import Customer from "./customer";
 import ItemGroup from "./ItemGroup";
 import ItemMaster from "./Itemaster";
+import Home from "./Home";
+
 
 function App() {
   //const [activeForm, setActiveForm] = useState("employee"); // default is employee
-  const [activeForm, setActiveForm] = useState("home"); // default is employee
+  const [activeForm, setActiveForm] = useState("Home"); // default is employee
 
   return (
     <>
@@ -20,7 +22,8 @@ function App() {
 
         {/* Navigation Buttons */}
           <div style={{ marginBottom: "2px" }}>
-            <button onClick={() => setActiveForm("App")}>🏠Home</button>
+           {/* <button onClick={() => setActiveForm("App")}>🏠app</button>*/}
+            <button onClick={() => setActiveForm("Home")}>🏠Home</button>            
             <button onClick={() => setActiveForm("employee")}>👨‍💼Employee</button>
             <button onClick={() => setActiveForm("vendor")}>🏣Vendor</button>
             <button onClick={() => setActiveForm("customer")}>🎅🏼Customer</button>
@@ -31,6 +34,7 @@ function App() {
         <div style={{ flex: 5 }}>
           {/* Show the selected form */}
             {activeForm === "app" && <app />}
+            {activeForm === "Home" && <Home />}
           {activeForm === "employee" && <EmployeeForm />}
           {activeForm === "vendor" && <Vendor />}
           {activeForm === "customer" && <Customer />}
